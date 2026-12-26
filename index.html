@@ -40,22 +40,22 @@ header{display:flex;justify-content:space-between;align-items:center;padding:cal
 <input id="nm" placeholder="Your name" maxlength=20 autocomplete="off">
 <input id="p" type="password" placeholder="Secret phrase" onkeydown="if(event.key=='Enter')go()">
 <button class="lb" onclick="go()">LOG IN</button><p style="font-size:12px;opacity:.8">Both of you use the same phrase 🔒</p></div>
-<div id="wel"><h1 id="wh"></h1><p>Merry Christmas, just us tonight 🎅❄️</p></div>
+<div id="wel"><h1 id="wh"></h1><p>Ready to be a little naughty? 😈</p></div>
 <div id="app"><div class="lights"></div><header><div id="pres"><i></i><span id="pt">Waiting for your match</span></div><span class="lg">🎄 ember</span></header><div id="main"></div></div>
 <script>
 (function(){const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,F=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
 for(let i=0;i<70;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,v:.4+Math.random()*1.2,d:Math.random()*6});
 (function f(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.92)';x.shadowColor='rgba(90,130,190,.7)';x.shadowBlur=3;F.forEach(p=>{p.y+=p.v;p.d+=.02;p.x+=Math.sin(p.d)*.6;if(p.y>H){p.y=-5;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});requestAnimationFrame(f)})()})();
 const Q=[
-{t:'What would you do if I surprised you with a snowy trip tonight?',s:0,o:['Pack in 5 minutes ✈️','Ask where first 🤔','Say yes before I finish 😍','Plan everything 📋']},
-{t:'What would you do if we got snowed in together all weekend?',s:0,o:['Stay in bed all day 🛌','Build a snowman ⛄','Cook and watch movies 🍳','Hot cocoa by the window ☕']},
-{t:'What would you do if I showed up at your door in the snow?',s:0,o:['Pull me inside ❄️','Hug me tight 🤗','Make me hot chocolate ☕','Kiss me first 😘']},
-{t:'What would you do if I sent you a flirty Christmas voice note at work?',s:0,o:['Replay it 10 times 🔁','Blush and smile 😊','Send one back 🎤','Call me right away 📞']},
-{t:'What would you do if I caught you under the mistletoe?',s:1,o:['Pretend nothing happened 😇','Kiss me right there 😘','Pull me outside 🔥','Blush hard 🙈']},
-{t:'What would you do if I wore Christmas pajamas just for you?',s:1,o:['Stare all night 👀','Compliment me nonstop 💋','Cancel all plans 😈','Take a photo 📸']},
-{t:'What would you do if we were alone in a snowed-in cabin?',s:1,o:['Talk all night 🗣️','Slow dance 💃','Steal a kiss 😘','Build a fire 🔥']},
+{t:'What would you do if I surprised you with a trip tonight?',s:0,o:['Pack in 5 minutes ✈️','Ask where first 🤔','Say yes before I finish 😍','Plan everything 📋']},
+{t:'What would you do if we had a free weekend alone?',s:0,o:['Stay in bed all day 🛌','Road trip 🚗','Cook and watch movies 🍳','Go out dancing 💃']},
+{t:'What would you do if I showed up at your door in the rain?',s:0,o:['Pull me inside 🌧️','Hug me tight 🤗','Make me hot chocolate ☕','Kiss me first 😘']},
+{t:'What would you do if I sent you a flirty voice note at work?',s:0,o:['Replay it 10 times 🔁','Blush and smile 😊','Send one back 🎤','Call me right away 📞']},
+{t:'What would you do if I whispered in your ear in a crowded room?',s:1,o:['Pretend nothing happened 😇','Whisper something back 😏','Pull me outside 🔥','Blush hard 🙈']},
+{t:'What would you do if I wore your favorite outfit tonight?',s:1,o:['Stare all night 👀','Compliment me nonstop 💋','Cancel all plans 😈','Take a photo 📸']},
+{t:'What would you do if we got stuck in a lift alone for an hour?',s:1,o:['Talk all night 🗣️','Slow dance 💃','Steal a kiss 😘','Panic then laugh 😂']},
 {t:'What would you do if I asked for a massage right now?',s:1,o:['Say yes, then tease me 😏','Set up candles and music 🕯️','Only if I return it 💆','Make me beg 😈']},
-{t:'What would you do if you had me all to yourself on Christmas Eve?',s:1,o:['Cook me dinner 🍝','Movie and cuddles 🍿','Open gifts together 🎁','Keep it a surprise 🔥']},
+{t:'What would you do if you had me all to yourself tonight?',s:1,o:['Cook me dinner 🍝','Movie and cuddles 🍿','Slow dance in the kitchen 💃','Keep it a surprise 🔥']},
 {t:'What would you do if I said: come over now?',s:1,o:['Be there in 10 minutes 🏃','Ask what to bring 🎁','Make me wait 😏','Already outside 😈']}];
 const enc=new TextEncoder(),dec=new TextDecoder();let me='',key,url,purl,evs=[],seen=new Set(),pname='',ping=0,sig='',ri=0,revealed=false;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -64,11 +64,11 @@ async function seal(o){const iv=crypto.getRandomValues(new Uint8Array(12));const
 async function open(s){const r=unb(s);return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:r.slice(0,12)},key,r.slice(12))))}
 async function go(){const ph=p.value.trim();me=nm.value.trim();if(!me){alert('Type your name');return}if(ph.length<6){alert('Use a longer secret phrase');return}
 const km=await crypto.subtle.importKey('raw',enc.encode(ph),'PBKDF2',false,['deriveKey']);
-key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:enc.encode('notes-v4'),iterations:150000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:enc.encode('notes-v5'),iterations:150000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
 const h=await crypto.subtle.digest('SHA-256',enc.encode('topic:'+ph));
-const tp='n4-'+[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,32);
+const tp='n5-'+[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,32);
 url='https://ntfy.sh/'+tp;purl=url+'-p';
-wh.textContent='Welcome home, '+me+' 🎄😘';wel.style.display='flex';login.style.display='none';app.style.display='flex';
+wh.textContent='Welcome home, '+me+' 😘🔥';wel.style.display='flex';login.style.display='none';app.style.display='flex';
 setTimeout(()=>{wel.style.opacity=0;setTimeout(()=>{wel.style.display='none'},600)},2300);
 new EventSource(url+'/sse?since=all').onmessage=async e=>{try{const d=JSON.parse(e.data);if(d.event!=='message')return;add(await open(d.message))}catch(x){}};
 new EventSource(purl+'/sse?since=40s').onmessage=async e=>{try{const d=JSON.parse(e.data);if(d.event!=='message')return;const o=await open(d.message);if(o.from&&o.from!==me){pname=o.from;ping=Date.now();pres_();render()}}catch(x){}};
