@@ -1,53 +1,72 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0710"><title>Notes</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#ffffff"><title>Notes</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;height:100dvh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;background:#0b0710;color:#fff;overflow:hidden}
-.blob{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(90px);opacity:.55;z-index:0;animation:f 14s ease-in-out infinite alternate}
-.b1{background:#ff2d7a;top:-120px;left:-100px}.b2{background:#ff8a3d;bottom:-140px;right:-120px;animation-delay:-6s;opacity:.4}.b3{background:#7a2cff;top:40%;left:50%;opacity:.3;animation-delay:-3s}
-@keyframes f{to{transform:translate(60px,40px) scale(1.15)}}
-.wrap{position:relative;z-index:1;height:100dvh;max-width:480px;margin:auto;display:flex;flex-direction:column}
-#login{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px;gap:14px;text-align:center}
-.logo{width:84px;height:84px;border-radius:26px;background:linear-gradient(135deg,#ff2d7a,#ff8a3d);display:grid;place-items:center;font-size:44px;box-shadow:0 10px 40px #ff2d7a88}
-h1{margin:6px 0 0;font-size:34px;letter-spacing:-1px}.sub{opacity:.65;margin:0 0 10px}
-.av{border-radius:50%;display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,#ff2d7a,#ff8a3d)}.av.m{background:linear-gradient(135deg,#7a2cff,#2d9bff)}
-input{width:100%;padding:16px 18px;border-radius:18px;border:1.5px solid #ffffff22;background:#ffffff14;color:#fff;font-size:16px;outline:none;backdrop-filter:blur(20px)}
-input::placeholder{color:#ffffff80}input:focus{border-color:#ff2d7a}
-.cta{width:100%;padding:16px;border:0;border-radius:18px;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(135deg,#ff2d7a,#ff6a3d);box-shadow:0 8px 30px #ff2d7a66;transition:.15s}.cta:active{transform:scale(.97)}
-small{opacity:.5}
-#app{display:none;flex:1;flex-direction:column;min-height:0}
-header{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;background:#0b071099;backdrop-filter:blur(24px);border-bottom:1px solid #ffffff14}
-.avs{display:flex}.avs .av{width:40px;height:40px;border:2px solid #0b0710}.avs .av+.av{margin-left:-12px}
-.ttl{flex:1}.ttl b{display:block;font-size:17px}.ttl span{font-size:12px;opacity:.6}.ttl i{display:inline-block;width:7px;height:7px;background:#3dff8a;border-radius:50%;margin-right:5px}
-.gbtn{border:0;border-radius:14px;padding:10px 14px;background:#ffffff1f;color:#fff;font-size:14px;font-weight:600}
-#msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:4px;scroll-behavior:smooth}
-.m{max-width:78%;padding:10px 14px;border-radius:22px;background:#ffffff1c;backdrop-filter:blur(16px);line-height:1.35;word-wrap:break-word;animation:pop .25s ease;align-self:flex-start;border-bottom-left-radius:6px}
-.m.me{align-self:flex-end;background:linear-gradient(135deg,#ff2d7a,#ff6a3d);border-radius:22px;border-bottom-right-radius:6px;box-shadow:0 4px 18px #ff2d7a44}
-.m.big{font-size:42px;background:none;box-shadow:none;backdrop-filter:none;padding:2px 6px}
-.m time{display:block;font-size:10px;opacity:.55;margin-top:3px;text-align:right}
-.card{align-self:center;max-width:88%;margin:10px 0;padding:16px 18px;border-radius:24px;text-align:center;background:linear-gradient(#150a1d,#150a1d) padding-box,linear-gradient(135deg,#ff2d7a,#7a2cff) border-box;border:1.5px solid transparent;animation:pop .35s ease}
-.card small{display:block;letter-spacing:2px;font-size:10px;opacity:.7;margin-bottom:6px;color:#ff7aa8}
-@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.95)}}
-.empty{margin:auto;text-align:center;opacity:.5}
-.chips{display:flex;gap:8px;padding:6px 14px;overflow-x:auto}.chips button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#ffffff1a;font-size:22px}
-.bar{display:flex;gap:10px;padding:8px 14px calc(env(safe-area-inset-bottom) + 12px);align-items:center}
-.bar input{border-radius:26px;padding:14px 18px}
-.send{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,#ff2d7a,#ff6a3d);color:#fff;font-size:20px;box-shadow:0 4px 18px #ff2d7a66}
-</style></head><body><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-<div class="wrap">
-<div id="login"><div class="logo">🔥</div><h1>Notes</h1><p class="sub">Enter your name and the secret phrase.</p>
+body{margin:0;height:100dvh;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,system-ui,sans-serif;background:#fff;color:#21262e;overflow:hidden;user-select:none}
+.g{background:linear-gradient(135deg,#fd267a,#ff6036)}
+#login{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:30px;text-align:center;color:#fff;background:linear-gradient(160deg,#fd267a,#ff6036)}
+.brand{font-size:46px;font-weight:800;letter-spacing:-1.5px}
+#login p{margin:0 0 14px;opacity:.9;font-size:14px}
+#login input{width:100%;max-width:340px;padding:16px 20px;border-radius:30px;border:2px solid #fff;background:transparent;color:#fff;font-size:16px;outline:none;user-select:text}
+#login input::placeholder{color:#ffffffcc}
+.lb{width:100%;max-width:340px;padding:16px;border-radius:30px;border:0;background:#fff;color:#fd267a;font-size:16px;font-weight:800;letter-spacing:1px}
+#app{display:none;height:100dvh;flex-direction:column;max-width:480px;margin:auto}
+.bar0{padding:calc(env(safe-area-inset-top) + 10px) 0 6px;text-align:center}
+.logo{font-size:30px;font-weight:800;letter-spacing:-1px;background:linear-gradient(135deg,#fd267a,#ff6036);-webkit-background-clip:text;background-clip:text;color:transparent}
+.view{flex:1;min-height:0;display:flex;flex-direction:column}
+#chatv{display:none}
+.stage{flex:1;position:relative;margin:6px 10px}
+.card{position:absolute;inset:0;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px #0003;touch-action:none;color:#fff;will-change:transform}
+.card .big{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;font-size:30px;font-weight:800;line-height:1.25}
+.card .big.ini{font-size:150px}
+.card .info{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 18px;background:linear-gradient(transparent,#000a)}
+.info b{font-size:30px}.info div{font-size:15px;opacity:.9;margin-top:4px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2ee59d;margin-right:6px}
+.st{position:absolute;top:30px;padding:2px 12px;border:4px solid;border-radius:8px;font-size:34px;font-weight:800;opacity:0;letter-spacing:2px}
+.like{left:22px;color:#2ee59d;transform:rotate(-15deg)}.nope{right:22px;color:#fd5068;transform:rotate(15deg)}
+.btns{display:flex;justify-content:center;align-items:center;gap:18px;padding:10px 0 12px}
+.btns button{border:0;border-radius:50%;background:#fff;box-shadow:0 3px 12px #0002;display:grid;place-items:center;font-size:30px;font-weight:800;width:62px;height:62px;transition:.12s}
+.btns button:active{transform:scale(.88)}.btns .s{width:48px;height:48px;font-size:22px}
+.none{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;color:#7c8591;gap:16px}
+.ini2{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:48px;font-weight:800;box-shadow:0 0 0 14px #fd267a22,0 0 0 30px #fd267a11}
+.nav{display:flex;border-top:1px solid #e8e6ea;padding:6px 0 calc(env(safe-area-inset-bottom) + 6px)}
+.nav button{flex:1;border:0;background:none;font-size:26px;filter:grayscale(1);opacity:.45}.nav button.on{filter:none;opacity:1}
+.sub{text-align:center;font-size:13px;color:#7c8591;padding:4px}
+#msgs{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:4px;user-select:text}
+.m{max-width:78%;padding:9px 14px;border-radius:20px;background:#eee;line-height:1.35;align-self:flex-start;word-wrap:break-word;border-bottom-left-radius:5px}
+.m.me{align-self:flex-end;color:#fff;background:linear-gradient(135deg,#fd267a,#ff6036);border-bottom-right-radius:5px;border-bottom-left-radius:20px}
+.m.big{font-size:42px;background:none;padding:0 4px}
+.m time{display:block;font-size:10px;opacity:.55;margin-top:2px;text-align:right}
+.sys{align-self:center;margin:8px 0;padding:6px 14px;border-radius:20px;background:#fff0f5;color:#fd267a;font-size:12px;font-weight:700;text-align:center}
+.chips{display:flex;gap:8px;padding:6px 12px;overflow-x:auto}.chips button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#f3f3f5;font-size:22px}
+.bar{display:flex;gap:10px;padding:6px 12px 8px;align-items:center}
+.bar input{flex:1;padding:12px 18px;border-radius:24px;border:1.5px solid #e1e1e6;font-size:16px;outline:none;user-select:text}
+.send{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,#fd267a,#ff6036);color:#fff;font-size:18px}
+#match{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;text-align:center;padding:30px;background:linear-gradient(160deg,#fd267af2,#ff6036f2)}
+#match h2{margin:0;font-size:48px;font-style:italic;font-weight:800;letter-spacing:-1px}
+.pair{display:flex;margin:10px 0}.pair .c{width:112px;height:112px;border-radius:50%;border:4px solid #fff;display:grid;place-items:center;font-size:48px;font-weight:800;background:#7a2cff}.pair .c+.c{margin-left:-20px;background:#2d9bff}
+.mb{width:100%;max-width:300px;padding:15px;border-radius:30px;font-weight:800;letter-spacing:1px;border:2px solid #fff;background:transparent;color:#fff;font-size:15px}.mb.f{background:#fff;color:#fd267a}
+</style></head><body>
+<div id="login"><div class="brand">🔥 ember</div><p>Enter your name and the secret phrase.</p>
 <input id="nm" placeholder="Your name" maxlength=20 autocomplete="off">
 <input id="p" type="password" placeholder="Secret phrase" onkeydown="if(event.key=='Enter')go()">
-<button class="cta" onclick="go()">Enter</button><small>Use the same phrase on both phones 🔒</small></div>
+<button class="lb" onclick="go()">LOG IN</button><p style="font-size:12px;opacity:.8">Both of you use the same phrase 🔒</p></div>
 <div id="app">
-<header><div class="avs"><div class="av" id="a1">?</div><div class="av m" id="a2">?</div></div><div class="ttl"><b id="ttl">Notes</b><span><i></i>end-to-end encrypted</span></div><button class="gbtn" onclick="game()">🎲 Play</button></header>
-<div id="msgs"></div>
+<div class="bar0"><span class="logo">🔥 ember</span></div>
+<div class="view" id="deckv"><div class="stage" id="stage"></div>
+<div class="btns"><button style="color:#fd5068" onclick="fling('l')">✕</button><button class="s" style="color:#1fb8ff" onclick="fling('s')">★</button><button style="color:#2ee59d" onclick="fling('r')">♥</button></div></div>
+<div class="view" id="chatv"><div class="sub" id="sub"></div><div id="msgs"></div>
 <div class="chips"><button onclick="s('😏')">😏</button><button onclick="s('🍑')">🍑</button><button onclick="s('🍒')">🍒</button><button onclick="s('🔥')">🔥</button><button onclick="s('😘')">😘</button><button onclick="s('🌙')">🌙</button><button onclick="s('💋')">💋</button><button onclick="s('😈')">😈</button></div>
-<div class="bar"><input id="t" placeholder="Say something sweet..." onkeydown="if(event.key=='Enter')send()"><button class="send" onclick="send()">➤</button></div>
-</div></div>
+<div class="bar"><input id="t" placeholder="Type a message" onkeydown="if(event.key=='Enter')send()"><button class="send" onclick="send()">➤</button></div></div>
+<div class="nav"><button id="n1" class="on" onclick="tab('deck')">🔥</button><button id="n2" onclick="tab('chat')">💬</button></div>
+</div>
+<div id="match"><h2>It's a Match!</h2><div id="mT"></div><div class="pair"><div class="c" id="mA"></div><div class="c" id="mB"></div></div>
+<button class="mb f" onclick="match.style.display='none';tab('chat')">SEND A MESSAGE</button><button class="mb" onclick="match.style.display='none'">KEEP SWIPING</button></div>
 <script>
-const Q=["Truth: what was the first thing you noticed about me? 😏","Emoji only: describe your mood tonight 🌙","Dare: send me your best flirty voice note 🎤","Truth: where would our dream date be? ✈️","Emoji only: describe me in 3 emojis 😘","Would you rather: slow dance 💃 or cook together 🍳?","Truth: a compliment you never get enough of? 💌"];
-const enc=new TextEncoder(),dec=new TextDecoder();let me='',key,url,seen=new Set(),all=[];
+const Q=["Would you slow dance with me in the kitchen? 💃","Would you steal my hoodie and never give it back? 😏","Would you take a surprise trip with me? ✈️","Would you send me a flirty voice note right now? 🎤","Would you stay up all night just talking to me? 🌙","Would you let me cook for you? 🍳","Would you share one blanket on movie night? 🎬"];
+const G=['linear-gradient(160deg,#fd267a,#ff6036)','linear-gradient(160deg,#7a2cff,#2d9bff)','linear-gradient(160deg,#ff6036,#ffb347)','linear-gradient(160deg,#11998e,#38ef7d)','linear-gradient(160deg,#c471f5,#fa71cd)','linear-gradient(160deg,#2193b0,#6dd5ed)'];
+const enc=new TextEncoder(),dec=new TextDecoder();let me='',key,url,seen=new Set(),evs=[],shown=new Set(),live=false,sig='',busy=0;
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function el(c,t){const e=document.createElement('div');e.className=c;if(t)e.textContent=t;return e}
 async function go(){const ph=p.value.trim();me=nm.value.trim();if(!me){alert('Type your name');return}if(ph.length<6){alert('Use a longer secret phrase');return}
 const km=await crypto.subtle.importKey('raw',enc.encode(ph),'PBKDF2',false,['deriveKey']);
 key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:enc.encode('notes-v2'),iterations:150000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
@@ -55,20 +74,43 @@ const h=await crypto.subtle.digest('SHA-256',enc.encode('topic:'+ph));
 const topic='n-'+[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,32);
 url='https://ntfy.sh/'+topic;login.style.display='none';app.style.display='flex';render();
 new EventSource(url+'/sse?since=all').onmessage=async e=>{try{const d=JSON.parse(e.data);if(d.event!=='message')return;const r=unb(d.message);
-const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:r.slice(0,12)},key,r.slice(12));add(JSON.parse(dec.decode(pt)))}catch(x){}}}
+const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:r.slice(0,12)},key,r.slice(12));add(JSON.parse(dec.decode(pt)))}catch(x){}};
+post({type:'hi',from:me});setTimeout(()=>{live=true},2500)}
 async function post(m){m.id=crypto.randomUUID();m.t=Date.now();const iv=crypto.getRandomValues(new Uint8Array(12));
 const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(m)));
 const out=new Uint8Array(12+ct.byteLength);out.set(iv);out.set(new Uint8Array(ct),12);
 add(m);await fetch(url,{method:'POST',body:b64(out)})}
-function add(m){if(seen.has(m.id))return;seen.add(m.id);all.push(m);all.sort((a,b)=>a.t-b.t);render()}
-function s(x){post({from:me,text:x})}function send(){if(t.value.trim()){s(t.value.trim());t.value=''}}
-function game(){post({from:'Game',bot:1,text:Q[Math.floor(Math.random()*Q.length)]})}
+function add(m){if(seen.has(m.id))return;seen.add(m.id);evs.push(m);evs.sort((a,b)=>a.t-b.t);if(m.type=='like')chk(m);render()}
+function partner(){const o=[...evs].reverse().find(e=>e.from&&e.from!==me);return o?String(o.from):''}
+function lk(c){const o={};evs.forEach(e=>{if(e.type=='like'&&e.card==c)o[e.from]=e.dir});return o}
+function isM(c){const o=lk(c),k=Object.keys(o).filter(x=>o[x]!='l');return k.length>=2&&k.includes(me)}
+function chk(m){if(m.dir=='l'||!isM(m.card)||shown.has(m.card))return;shown.add(m.card);if(live)showMatch(m.card)}
+function showMatch(c){const pn=partner();mA.textContent=(me[0]||'?').toUpperCase();mB.textContent=(pn[0]||'?').toUpperCase();mT.textContent=c=='p'?'You and '+pn+' liked each other.':'You both said yes: '+Q[+c.slice(1)];match.style.display='flex'}
+function deckList(){const L=[],pn=partner(),mine=new Set(evs.filter(e=>e.type=='like'&&e.from==me).map(e=>e.card));
+if(pn&&!mine.has('p'))L.push({id:'p',kind:'p',name:pn});Q.forEach((q,i)=>{if(!mine.has('q'+i))L.push({id:'q'+i,kind:'q',text:q})});return L}
+function mk(c){const d=el('card');d.dataset.id=c.id;d.style.background=c.kind=='p'?G[0]:G[1+(+c.id.slice(1))%5];
+const b=el('big',c.kind=='p'?c.name[0].toUpperCase():c.text);if(c.kind=='p')b.classList.add('ini');
+const i=el('info'),bb=document.createElement('b'),dd=el('');
+if(c.kind=='p'){bb.textContent=c.name;const dt=document.createElement('span');dt.className='dot';dd.append(dt,'Active now')}else{bb.textContent='Ember game';dd.textContent='Swipe right if yes 😏'}
+i.append(bb,dd);d.append(b,i,el('st like','LIKE'),el('st nope','NOPE'));return d}
+function bind(d){if(!d||!d.dataset.id)return;let sx=0,dx=0,dr=0;const L=d.querySelector('.like'),N=d.querySelector('.nope');
+d.onpointerdown=e=>{dr=1;sx=e.clientX;d.setPointerCapture(e.pointerId);d.style.transition='none'};
+d.onpointermove=e=>{if(!dr)return;dx=e.clientX-sx;d.style.transform='translateX('+dx+'px) rotate('+dx/18+'deg)';L.style.opacity=dx/90;N.style.opacity=-dx/90};
+d.onpointerup=()=>{if(!dr)return;dr=0;if(Math.abs(dx)>90){fling(dx>0?'r':'l')}else{d.style.transition='transform .25s';d.style.transform='';L.style.opacity=0;N.style.opacity=0}dx=0}}
+function fling(dir){const d=stage.lastElementChild;if(busy||!d||!d.dataset.id)return;busy=1;const id=d.dataset.id;d.style.transition='transform .3s ease-out';
+d.style.transform=dir=='l'?'translateX(-700px) rotate(-25deg)':dir=='s'?'translateY(-900px)':'translateX(700px) rotate(25deg)';
+setTimeout(()=>{busy=0;post({type:'like',from:me,card:id,dir})},280)}
+function renderDeck(){const L=deckList(),k=L.map(c=>c.id).join();if(k===sig)return;sig=k;stage.innerHTML='';
+if(!L.length){const n=el('none'),a=el('ini2 g',(me[0]||'?').toUpperCase()),x=document.createElement('p');x.textContent='No more cards for now. When your match swipes, it shows up here 🔥';n.append(a,x);stage.append(n);return}
+L.slice().reverse().forEach(c=>stage.append(mk(c)));bind(stage.lastElementChild)}
 const emo=/^(\p{Extended_Pictographic}|\s){1,3}$/u;
-function render(){const o=[...all].reverse().find(m=>!m.bot&&m.from!==me);const on=o?String(o.from):'';
-ttl.textContent=on?me+' & '+on:'Notes';a1.textContent=(me[0]||'?').toUpperCase();a2.textContent=(on[0]||'?').toUpperCase();
-msgs.innerHTML='';if(!all.length){msgs.innerHTML='<div class="empty">🔥<br>Say hi to start</div>';return}
-all.forEach(m=>{const d=document.createElement('div');const tm=new Date(m.t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-if(m.bot){d.className='card';const sm=document.createElement('small');sm.textContent='GAME';const tx=document.createElement('div');tx.textContent=m.text;d.append(sm,tx)}
-else{d.className='m'+(m.from==me?' me':'')+(emo.test(m.text)?' big':'');d.append(document.createTextNode(m.text));const ti=document.createElement('time');ti.textContent=tm;d.append(ti)}
-msgs.appendChild(d)});msgs.scrollTop=1e9}
+function renderChat(){const pn=partner();sub.textContent=pn?'You matched with '+pn:'Waiting for your match to join...';
+const lm={},dn=new Set(),it=[];
+evs.forEach(e=>{if(e.type=='like'&&e.dir!='l'){const o=lm[e.card]=lm[e.card]||{};o[e.from]=1;if(Object.keys(o).length>=2&&!dn.has(e.card)){dn.add(e.card);it.push({sys:1,text:e.card=='p'?'🔥 You matched!':'🔥 Matched: '+Q[+e.card.slice(1)]})}}else if(e.type=='msg')it.push(e)});
+msgs.innerHTML='';it.forEach(m=>{if(m.sys){msgs.append(el('sys',m.text));return}
+const d=el('m'+(m.from==me?' me':'')+(emo.test(m.text)?' big':''));d.append(document.createTextNode(m.text));
+const ti=document.createElement('time');ti.textContent=new Date(m.t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});d.append(ti);msgs.append(d)});msgs.scrollTop=1e9}
+function render(){renderDeck();renderChat()}
+function tab(v){deckv.style.display=v=='deck'?'flex':'none';chatv.style.display=v=='chat'?'flex':'none';n1.className=v=='deck'?'on':'';n2.className=v=='chat'?'on':'';msgs.scrollTop=1e9}
+function s(x){post({type:'msg',from:me,text:x})}function send(){if(t.value.trim()){s(t.value.trim());t.value=''}}
 </script></body></html>
