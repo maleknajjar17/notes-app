@@ -1,147 +1,113 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#fd267a"><title>Notes</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#b3001b"><title>Notes</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;height:100dvh;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,system-ui,sans-serif;background:linear-gradient(160deg,#fd267a,#ff6036);color:#21262e;overflow:hidden}
-#login,#wel{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:30px;text-align:center;color:#fff;background:linear-gradient(160deg,#fd267a,#ff6036)}
-#wel{display:none;z-index:8;transition:opacity .6s}#wel h1{font-size:34px;margin:0}#wel p{margin:0;opacity:.9}
+body{margin:0;height:100dvh;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,system-ui,sans-serif;background:linear-gradient(160deg,#b3001b,#0f5132);color:#21262e;overflow:hidden}
+#snow{position:fixed;inset:0;z-index:50;pointer-events:none}
+.lights{height:12px;background:radial-gradient(circle at 10px 6px,#ffd700 3.5px,transparent 4.5px) 0 0/60px 12px,radial-gradient(circle at 30px 6px,#fff 3.5px,transparent 4.5px) 0 0/60px 12px,radial-gradient(circle at 50px 6px,#ff6b6b 3.5px,transparent 4.5px) 0 0/60px 12px;animation:bl 1.4s infinite alternate}@keyframes bl{to{opacity:.35}}
+#login,#wel{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:30px;text-align:center;color:#fff;background:linear-gradient(160deg,#b3001b,#0f5132)}
+#wel{display:none;z-index:8;transition:opacity .6s}#wel h1{font-size:32px;margin:0}#wel p{margin:0;opacity:.9}
 .brand{font-size:46px;font-weight:800;letter-spacing:-1.5px}
 #login p{margin:0 0 10px;opacity:.9;font-size:14px}
 #login input{width:100%;max-width:340px;padding:16px 20px;border-radius:30px;border:2px solid #fff;background:transparent;color:#fff;font-size:16px;outline:none}
 #login input::placeholder{color:#ffffffcc}
-.lb{width:100%;max-width:340px;padding:16px;border-radius:30px;border:0;background:#fff;color:#fd267a;font-size:16px;font-weight:800;letter-spacing:1px}
+.lb{width:100%;max-width:340px;padding:16px;border-radius:30px;border:0;background:#fff;color:#b3001b;font-size:16px;font-weight:800;letter-spacing:1px}
 #app{display:none;height:100dvh;flex-direction:column;max-width:480px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;color:#fff}
-#pres{display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:20px;background:#00000026;font-size:13px;font-weight:600}
+header{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;color:#fff}
+#pres{display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:20px;background:#00000033;font-size:13px;font-weight:600}
 #pres i{width:10px;height:10px;border-radius:50%;background:#ffd36b}#pres.on i{background:#2ee59d;box-shadow:0 0 8px #2ee59d}
 .lg{font-weight:800;font-size:20px}
-#main{flex:1;min-height:0;background:#fff;border-radius:26px 26px 0 0;display:flex;flex-direction:column;padding:22px 20px calc(env(safe-area-inset-bottom) + 16px);overflow:auto}
-.prog{height:6px;border-radius:6px;background:#f0e6ea;margin-bottom:18px}.prog b{display:block;height:100%;border-radius:6px;background:linear-gradient(135deg,#fd267a,#ff6036);transition:width .3s}
-.tag{align-self:flex-start;padding:5px 12px;border-radius:14px;font-size:12px;font-weight:700;background:#eafaf3;color:#12a56e}.tag.s{background:#fff0f5;color:#fd267a}
-.q{font-size:26px;font-weight:800;line-height:1.25;margin:16px 0 20px}
-.opt{width:100%;margin-bottom:10px;padding:15px;border-radius:16px;border:2px solid #eee;background:#fff;font-size:17px;font-weight:600;text-align:left;color:#21262e}.opt:active{border-color:#fd267a;background:#fff0f5}
-.ti{width:100%;padding:14px 16px;border-radius:16px;border:2px solid #eee;font-size:16px;outline:none;margin-bottom:10px}
-.go{width:100%;padding:15px;border:0;border-radius:30px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(135deg,#fd267a,#ff6036)}
+#main{flex:1;min-height:0;background:#fffdf8;border-radius:26px 26px 0 0;display:flex;flex-direction:column;padding:22px 20px calc(env(safe-area-inset-bottom) + 16px);overflow:auto}
+.prog{height:6px;border-radius:6px;background:#f1e4e4;margin-bottom:18px}.prog b{display:block;height:100%;border-radius:6px;background:linear-gradient(135deg,#e63946,#0f8a4f);transition:width .3s}
+.row{display:flex;gap:8px;align-items:center}
+.tag{align-self:flex-start;padding:5px 12px;border-radius:14px;font-size:12px;font-weight:700;background:#e7f6ee;color:#0f8a4f}.tag.s{background:#fdecee;color:#c8102e}.tag.g{background:#fff6d6;color:#9a7400}
+.q{font-size:25px;font-weight:800;line-height:1.25;margin:14px 0 18px}
+.opt{width:100%;margin-bottom:10px;padding:15px;border-radius:16px;border:2px solid #eee;background:#fff;font-size:17px;font-weight:600;text-align:left;color:#21262e}.opt:active{border-color:#c8102e;background:#fdecee}
+.go{width:100%;padding:15px;border:0;border-radius:30px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(135deg,#e63946,#b3001b);margin-top:6px}
 .mid{margin:auto;text-align:center;color:#7c8591}.mid .fl{font-size:70px;animation:pl 1.2s infinite}@keyframes pl{50%{transform:scale(1.2)}}
-.ans{padding:14px;border-radius:16px;background:#f6f6f8;margin-bottom:10px}.ans small{display:block;color:#7c8591;font-weight:700;margin-bottom:4px}.ans.me{background:#fff0f5}
+.ans{padding:14px;border-radius:16px;background:#f6f6f8;margin-bottom:10px}.ans small{display:block;color:#7c8591;font-weight:700;margin-bottom:4px}.ans.me{background:#fdecee}.ans em{display:block;font-style:normal;font-size:13px;color:#7c8591;margin-top:6px}
+.score{text-align:center;font-weight:800;color:#b3001b;margin:6px 0 10px}
+.trophy{font-size:90px}.big2{font-size:30px;font-weight:800}
 .sub{text-align:center;font-size:13px;color:#7c8591;padding:2px}
-#msgs{min-height:80px;flex:1;overflow:auto;display:flex;flex-direction:column;gap:4px;padding:8px 2px}
+#msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:4px;padding:8px 2px}
 .m{max-width:78%;padding:9px 14px;border-radius:20px;background:#eee;line-height:1.35;align-self:flex-start;word-wrap:break-word;border-bottom-left-radius:5px}
-.m.me{align-self:flex-end;color:#fff;background:linear-gradient(135deg,#fd267a,#ff6036);border-bottom-right-radius:5px;border-bottom-left-radius:20px}
+.m.me{align-self:flex-end;color:#fff;background:linear-gradient(135deg,#e63946,#b3001b);border-bottom-right-radius:5px;border-bottom-left-radius:20px}
 .m.big{font-size:42px;background:none;padding:0 4px}.m time{display:block;font-size:10px;opacity:.55;margin-top:2px;text-align:right}
-.chips{display:flex;gap:8px;padding:6px 0;overflow-x:auto}.chips button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#f3f3f5;font-size:22px}
+.chips{display:flex;gap:8px;padding:6px 0;overflow-x:auto}.chips button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#f3f0ee;font-size:22px}
 .bar{display:flex;gap:10px;align-items:center}.bar input{flex:1;padding:12px 18px;border-radius:24px;border:1.5px solid #e1e1e6;font-size:16px;outline:none}
-.send{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,#fd267a,#ff6036);color:#fff;font-size:18px}
-.skip{border:0;background:none;color:#9aa1ac;font-size:14px;padding:12px}
-.lnk{border:0;background:none;color:#fd267a;font-weight:700;font-size:13px}
-#wel h1{line-height:1.25}
-.play{display:flex;gap:8px;margin:8px 0}.play button{flex:1;padding:11px 4px;border:0;border-radius:16px;background:#fff0f5;color:#fd267a;font-weight:800;font-size:14px}
-#card{display:none;border-radius:20px;padding:14px 16px;color:#fff;background:linear-gradient(135deg,#7b2ff7,#fd267a);text-align:center}#card small{font-weight:800;opacity:.9}#card div{font-size:17px;font-weight:800;line-height:1.3;margin:6px 0}#card b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
-.log{align-self:center;text-align:center;font-size:12px;color:#7c8591;padding:4px 10px}
-.hit{text-align:center;font-weight:800;color:#fd267a;margin:4px 0 12px}
-</style></head><body>
-<div id="login"><div class="brand">🔥 ember</div><p>Enter your name and the secret phrase.</p>
-<input id="nm" placeholder="Your name" maxlength="20" autocomplete="off" autocorrect="off">
-<input id="p" type="password" placeholder="Secret phrase">
-<button class="lb" id="in">LOG IN</button><p id="err" style="font-size:14px;font-weight:700"></p><p style="font-size:12px;opacity:.8">Both of you use the same phrase 🔒</p></div>
-<div id="wel"><h1 id="wh"></h1></div>
-<div id="app"><header><div id="pres"><i></i><span id="pt">Connecting...</span></div><span class="lg">🔥 ember</span></header><div id="main"></div></div>
-<script src="mqtt.min.js"></script>
+.send{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,#e63946,#b3001b);color:#fff;font-size:18px}
+</style></head><body><canvas id="snow"></canvas>
+<div id="login"><div class="brand">🎄 ember</div><p>Enter your name and the secret phrase.</p>
+<input id="nm" placeholder="Your name" maxlength=20 autocomplete="off">
+<input id="p" type="password" placeholder="Secret phrase" onkeydown="if(event.key=='Enter')go()">
+<button class="lb" onclick="go()">LOG IN</button><p style="font-size:12px;opacity:.8">Both of you use the same phrase 🔒</p></div>
+<div id="wel"><h1 id="wh"></h1><p>Merry Christmas, just us tonight 🎅❄️</p></div>
+<div id="app"><div class="lights"></div><header><div id="pres"><i></i><span id="pt">Waiting for your match</span></div><span class="lg">🎄 ember</span></header><div id="main"></div></div>
 <script>
+(function(){const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,F=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+for(let i=0;i<70;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,v:.4+Math.random()*1.2,d:Math.random()*6});
+(function f(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.92)';x.shadowColor='rgba(90,130,190,.7)';x.shadowBlur=3;F.forEach(p=>{p.y+=p.v;p.d+=.02;p.x+=Math.sin(p.d)*.6;if(p.y>H){p.y=-5;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});requestAnimationFrame(f)})()})();
 const Q=[
-{t:'Your ideal date night?',s:0,o:['Dinner out 🍝','Movie at home 🎬','Late-night drive 🚗','Surprise trip ✈️']},
-{t:'What melts you fastest?',s:0,o:['Compliments 💌','Long hugs 🤗','Little gifts 🎁','Quality time ⏳']},
-{t:'Morning or night person?',s:0,o:['Morning ☀️','Night 🌙']},
-{t:'What should we do together first?',s:0,o:['Cook something 🍳','Dance 💃','Road trip 🚗','Lazy day in 🛌']},
-{t:'Where do you love being kissed?',s:1,o:['Neck 😘','Lips 💋','Forehead 🥰','Surprise me 😏']},
-{t:'What look drives you crazy?',s:1,o:['Dressed up 🖤','Gym fit 💪','Just a hoodie 😏','Fresh out of the shower 🚿']},
-{t:'What do you notice first on me?',s:1,o:['Eyes 👀','Smile 😁','Arms or curves 😏','Voice 🎙️']},
-{t:'Pick our next night in',s:1,o:['Candles and music 🕯️','Truth or dare 🎲','Massage night 💆','Cuddles that get distracting 😈']},
-{t:'How flirty are you feeling?',s:1,o:['A little 🙂','Medium 😏','Very 😈']},
-{t:'Say one thing you want to hear from me',s:1,text:1}];
-const WHO={'1ece200b7668e5c9b07affd246452e090aebf819f8219a65a408f26c95393fb1':'m','4145239d62237731439411ece55eac3a8412b68191bf928259502ab6339b876b':'m','c95ef73c43fbffd43b45090b832f49a49061276424773a624035acca0eca3eec':'t'},HI={m:'SGVsbG8sIGJpZyBkaWNreSDwn5iP',t:'SGVsbG8sIGJpZyB0aXR0aWVzIPCfmJg='};
-const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
-const enc=new TextEncoder(),dec=new TextDecoder(),$=i=>document.getElementById(i);
-let me='',slot='',other='',key,room,clients=[],ready=false,pname='',ping=0,sig='',ri=0,revealed=false;
-const st={m:{r:0,n:'',a:{},m:[]},t:{r:0,n:'',a:{},m:[]}};
-const hex=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+{t:'What would you do if I surprised you with a snowy trip tonight?',s:0,o:['Pack in 5 minutes ✈️','Ask where first 🤔','Say yes before I finish 😍','Plan everything 📋']},
+{t:'What would you do if we got snowed in together all weekend?',s:0,o:['Stay in bed all day 🛌','Build a snowman ⛄','Cook and watch movies 🍳','Hot cocoa by the window ☕']},
+{t:'What would you do if I showed up at your door in the snow?',s:0,o:['Pull me inside ❄️','Hug me tight 🤗','Make me hot chocolate ☕','Kiss me first 😘']},
+{t:'What would you do if I sent you a flirty Christmas voice note at work?',s:0,o:['Replay it 10 times 🔁','Blush and smile 😊','Send one back 🎤','Call me right away 📞']},
+{t:'What would you do if I caught you under the mistletoe?',s:1,o:['Pretend nothing happened 😇','Kiss me right there 😘','Pull me outside 🔥','Blush hard 🙈']},
+{t:'What would you do if I wore Christmas pajamas just for you?',s:1,o:['Stare all night 👀','Compliment me nonstop 💋','Cancel all plans 😈','Take a photo 📸']},
+{t:'What would you do if we were alone in a snowed-in cabin?',s:1,o:['Talk all night 🗣️','Slow dance 💃','Steal a kiss 😘','Build a fire 🔥']},
+{t:'What would you do if I asked for a massage right now?',s:1,o:['Say yes, then tease me 😏','Set up candles and music 🕯️','Only if I return it 💆','Make me beg 😈']},
+{t:'What would you do if you had me all to yourself on Christmas Eve?',s:1,o:['Cook me dinner 🍝','Movie and cuddles 🍿','Open gifts together 🎁','Keep it a surprise 🔥']},
+{t:'What would you do if I said: come over now?',s:1,o:['Be there in 10 minutes 🏃','Ask what to bring 🎁','Make me wait 😏','Already outside 😈']}];
+const enc=new TextEncoder(),dec=new TextDecoder();let me='',key,url,purl,evs=[],seen=new Set(),pname='',ping=0,sig='',ri=0,revealed=false;
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 function el(c,t,tag){const e=document.createElement(tag||'div');if(c)e.className=c;if(t)e.textContent=t;return e}
-async function seal(o){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(o)));const out=new Uint8Array(12+ct.byteLength);out.set(iv);out.set(new Uint8Array(ct),12);let s='';out.forEach(c=>s+=String.fromCharCode(c));return btoa(s)}
-async function unseal(s){const r=Uint8Array.from(atob(s),c=>c.charCodeAt(0));return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:r.slice(0,12)},key,r.slice(12))))}
-async function go(){$('err').textContent='';const name=$('nm').value.trim(),ph=$('p').value.trim();
-slot=WHO[await hex('who:'+name.toLowerCase())];if(!slot){$('err').textContent='This room is private. Check your name.';return}
-if(ph.length<6){$('err').textContent='The phrase needs at least 6 characters.';return}
-me=name[0].toUpperCase()+name.slice(1).toLowerCase();other=slot=='m'?'t':'m';
+async function seal(o){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(o)));const out=new Uint8Array(12+ct.byteLength);out.set(iv);out.set(new Uint8Array(ct),12);return b64(out)}
+async function open(s){const r=unb(s);return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:r.slice(0,12)},key,r.slice(12))))}
+async function go(){const ph=p.value.trim();me=nm.value.trim();if(!me){alert('Type your name');return}if(ph.length<6){alert('Use a longer secret phrase');return}
 const km=await crypto.subtle.importKey('raw',enc.encode(ph),'PBKDF2',false,['deriveKey']);
 key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:enc.encode('notes-v4'),iterations:150000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
-room='nx4/'+(await hex('room4:'+ph)).slice(0,32);
-try{merge(slot,JSON.parse(await unseal(localStorage.getItem(room+slot))))}catch(x){}
-st[slot].n=me;
-$('wh').textContent=decodeURIComponent(escape(atob(HI[slot])));$('wel').style.display='flex';$('login').style.display='none';$('app').style.display='flex';
-setTimeout(()=>{$('wel').style.opacity=0;setTimeout(()=>$('wel').style.display='none',600)},2500);
-BROKERS.forEach(connect);setInterval(()=>{beat();presence()},4000);render()}
-function connect(u){const c=mqtt.connect(u,{reconnectPeriod:2000,connectTimeout:8000});clients.push(c);
-c.on('connect',()=>c.subscribe([room+'/m',room+'/t',room+'/p'],{qos:1},()=>setTimeout(()=>{ready=true;publish();beat();presence();render()},1500)));
-c.on('message',async(topic,buf)=>{try{const o=await unseal(buf.toString()),k=topic.split('/').pop();
-if(k=='p'){if(o.s===other){const was=online();pname=o.n;ping=Date.now();presence();if(!was){beat();publish()}render()}return}
-if(merge(k,o)){save();render()}}catch(x){}})}
-/* merge is a union, so duplicate or late copies from either relay are harmless */
-function merge(k,o){const d=st[k],before=JSON.stringify(st);
-if(o.n)d.n=o.n;if(k==other&&o.n)pname=o.n;
-if(o.r>d.r){d.r=o.r;d.a={...o.a}}else if(o.r===d.r)d.a={...o.a,...d.a};
-const ids=new Set(d.m.map(x=>x.id));(o.m||[]).forEach(x=>{if(!ids.has(x.id))d.m.push(x)});d.m.sort((a,b)=>a.t-b.t);d.m=d.m.slice(-150);
-const round=Math.max(st.m.r,st.t.r);let bumped=false;
-for(const s of ['m','t'])if(st[s].r<round){st[s].r=round;st[s].a={};if(s==slot)bumped=true}
-if(bumped){revealed=false;ri=0;sig='';setTimeout(publish)}
-return before!==JSON.stringify(st)}
-async function save(){try{localStorage.setItem(room+slot,await seal(JSON.stringify(st[slot])))}catch(x){}}
-async function publish(){save();if(!ready)return;const msg=await seal(st[slot]);clients.forEach(c=>{if(c.connected)c.publish(room+'/'+slot,msg,{qos:1,retain:true})})}
-async function beat(){if(!ready)return;const msg=await seal({s:slot,n:me});clients.forEach(c=>{if(c.connected)c.publish(room+'/p',msg)})}
-const online=()=>Date.now()-ping<13000;
-function presence(){const up=clients.some(c=>c.connected),on=up&&online();$('pres').className=on?'on':'';$('pt').textContent=!up?'Connecting...':on?me+' & '+pname+' online':'Waiting for '+(pname||'your match')}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&key){clients.forEach(c=>{if(!c.connected)c.reconnect()});beat();publish()}});
-function answer(i,a){st[slot].a[i]=a;publish();render()}
-function say(text,card){st[slot].m.push({card,id:Date.now()+'-'+Math.random().toString(36).slice(2),t:Date.now(),text});publish();render()}
-function again(){const r=st[slot].r+1;for(const s of ['m','t']){st[s].r=r;st[s].a={}}revealed=false;ri=0;sig='';publish();render()}
-function render(){const mine=st[slot].a,th=st[other].a,mc=Object.keys(mine).length,tc=Object.keys(th).length;
-let v=!ready?'load':mc<Q.length?'q'+mc:tc<Q.length?'w'+tc+pname:!revealed?'r'+ri:'c';
-if(v=='c'){if(sig!='c'){sig='c';chatUI()}chatMsgs();return}
+const h=await crypto.subtle.digest('SHA-256',enc.encode('topic:'+ph));
+const tp='n4-'+[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,32);
+url='https://ntfy.sh/'+tp;purl=url+'-p';
+wh.textContent='Welcome home, '+me+' 🎄😘';wel.style.display='flex';login.style.display='none';app.style.display='flex';
+setTimeout(()=>{wel.style.opacity=0;setTimeout(()=>{wel.style.display='none'},600)},2300);
+new EventSource(url+'/sse?since=all').onmessage=async e=>{try{const d=JSON.parse(e.data);if(d.event!=='message')return;add(await open(d.message))}catch(x){}};
+new EventSource(purl+'/sse?since=40s').onmessage=async e=>{try{const d=JSON.parse(e.data);if(d.event!=='message')return;const o=await open(d.message);if(o.from&&o.from!==me){pname=o.from;ping=Date.now();pres_();render()}}catch(x){}};
+beat();setInterval(()=>{beat();pres_()},8000);render()}
+async function beat(){try{await fetch(purl,{method:'POST',body:await seal({from:me,t:Date.now()})})}catch(x){}}
+function pres_(){const on=pname&&Date.now()-ping<25000;pres.className=on?'on':'';pt.textContent=on?me+' & '+pname+' online':'Waiting for your match'}
+async function post(m){m.id=crypto.randomUUID();m.t=Date.now();add(m);await fetch(url,{method:'POST',body:await seal(m)})}
+function add(m){if(seen.has(m.id))return;seen.add(m.id);evs.push(m);evs.sort((a,b)=>a.t-b.t);if(m.from&&m.from!==me)pname=m.from;render()}
+function pick(t,n){const o={};evs.forEach(e=>{if(e.type==t&&e.from===n)o[e.q]=e.a});return o}
+function render(){const A=pick('ans',me),B=pname?pick('ans',pname):{},G=pick('gus',me),H=pname?pick('gus',pname):{};
+const n=Q.length,a=Object.keys(A).length,b=Object.keys(B).length,g=Object.keys(G).length,h=Object.keys(H).length;
+const v=a<n?'q'+a:b<n?'w'+b:g<n?'g'+g:h<n?'x'+h:!revealed?'r'+ri:'c';
+if(v[0]=='c'){if(sig!=='c'){sig='c';chatUI()}chatMsgs();return}
 if(v===sig)return;sig=v;
-if(v=='load'){const m=el('mid');m.append(el('fl','🔥'),el('','Connecting...'));$('main').replaceChildren(m)}
-else if(v[0]=='q')qUI(mc);else if(v[0]=='w')wUI(tc);else rUI(mine,th)}
-function prog(n){const p=el('prog'),b=el('','','b');b.style.width=(n/Q.length*100)+'%';p.append(b);return p}
-function head(i,n){const q=Q[i];$('main').replaceChildren(prog(n),el('tag'+(q.s?' s':''),q.s?'🔥 Spicy':'🌸 Sweet'),el('q',q.t))}
-function qUI(i){const q=Q[i];head(i,i);
-if(q.text){const t=el('ti','','input');t.placeholder='Type your answer...';const b=el('go','Send','button');b.onclick=()=>{if(t.value.trim())answer(i,t.value.trim().slice(0,300))};$('main').append(t,b)}
-else q.o.forEach(o=>{const b=el('opt',o,'button');b.onclick=()=>answer(i,o);$('main').append(b)});
-if(q.s){const k=el('skip','Skip this one 🙈','button');k.onclick=()=>answer(i,'Skipped 🙈');$('main').append(k)}}
-function wUI(tc){const m=el('mid');m.append(el('fl','🔥'),el('','You finished. Waiting for '+(pname||'your match')+'...','h3'),el('',tc+' / '+Q.length+' answered'));$('main').replaceChildren(m)}
-function rUI(mine,th){head(ri,ri+1);const a=el('ans me'),b=el('ans');a.append(el('',me+' (you)','small'),el('',mine[ri]));b.append(el('',pname||st[other].n,'small'),el('',th[ri]));
-const n=el('go',ri<Q.length-1?'Next →':'Start the game 🎲','button');n.onclick=()=>{if(ri<Q.length-1)ri++;else revealed=true;sig='';render()};const same=i=>!Q[i].text&&mine[i]===th[i]&&!mine[i].startsWith('Skipped'),score=Q.filter((q,i)=>same(i)).length;
-$('main').append(a,b,el('hit',(same(ri)?'💞 You matched. ':'')+(ri==Q.length-1?'Score: '+score+' / '+(Q.length-1):'')),n)}
-/* each entry: [prompt, seconds] */
-const DECK={
-truth:[['What was your first thought about me?',45],['What outfit of mine would you pick for a date?',45],['What is something I do that you find really attractive?',45],['Describe our perfect kiss.',60],['When did you last blush because of me?',45],['What is a little fantasy date you have never told me?',60],['Which do you like more, teasing or being teased? Why?',45],['What song makes you think of me?',45],['What would you do first if I were next to you?',60],['Name three things you like about me.',45]],
-dare:[['Send a sweet voice note on Snapchat, in your softest voice.',60],['Describe the other one using only 3 emojis.',30],['Type your best pickup line.',30],['Give the other one a flirty nickname.',30],['Snap a selfie with your cutest wink.',60],['Write a two-line poem about the other one.',60],['Tell the other one what you would whisper in their ear.',45],['Blow a kiss in a Snap.',45],['Plan your next date in one message.',60],['Compliment the other one without using the word beautiful or handsome.',30]],
-both:[['Both send an emoji for your mood right now. Then guess why.',45],['Both type where you want to be kissed. Send at the same time.',30],['Staring contest on a video call. First to laugh owes a compliment.',60],['Both Snap something that makes you smile.',60],['Count to three and both type one word for each other.',30],['Both name a place for your next date. Flip for the winner.',45],['Both rate tonight out of 10 and say what would make it an 11.',60]]};
-function draw(kind){const all=[...st.m.m,...st.t.m].filter(x=>x.card).sort((a,b)=>a.t-b.t),used=new Set(all.map(x=>x.text));
-let pool=DECK[kind].filter(c=>!used.has(c[0]));if(!pool.length)pool=DECK[kind];const [text,secs]=pool[Math.floor(Math.random()*pool.length)];
-/* turns alternate; the very first one is random */
-const last=all.filter(x=>x.card.who!='b').pop(),who=kind=='both'?'b':last?(last.card.who=='m'?'t':'m'):(Math.random()<.5?'m':'t');
-say(text,{who,kind,secs})}
-const nameOf=s=>s==slot?me:(pname||st[s].n||'your match');
-const whoTurn=w=>w=='b'?'Both of you':w==slot?'Your turn, '+me:nameOf(w)+"'s turn";
-function tick(){const box=$('card');if(!box)return;const c=[...st.m.m,...st.t.m].filter(x=>x.card).sort((a,b)=>a.t-b.t).pop();
-if(!c){box.style.display='none';return}
-if(box.dataset.id!=c.id){box.dataset.id=c.id;box.style.display='block';box.replaceChildren(el('',({truth:'💬 Truth',dare:'⚡ Dare',both:'💞 Together'})[c.card.kind]+' · '+whoTurn(c.card.who),'small'),el('',c.text),el('','','b'))}
-const left=Math.max(0,Math.min(c.card.secs,Math.ceil((c.t+c.card.secs*1000-Date.now())/1000)));box.querySelector('b').textContent=left?'⏱ '+left+'s':'⏰ Time is up'}
-setInterval(tick,500);
-const emo=/^(\p{Extended_Pictographic}|\uFE0F|\s){1,6}$/u;
-function chatUI(){const top=el('sub','You and '+(pname||st[other].n)+' 🔥 '),r=el('lnk','New round','button');r.onclick=again;const h=el('lnk','Our answers','button');h.onclick=()=>{revealed=false;ri=0;sig='';render()};top.append(h,' ',r);const m=el('');m.id='msgs';
-const c=el('chips');['😏','🍑','🍒','🔥','😘','🌙','💋','😈'].forEach(x=>{const b=el('',x,'button');b.onclick=()=>say(x);c.append(b)});
-const bar=el('bar'),i=el('','','input');i.placeholder='Type a message';i.maxLength=500;const s=el('send','➤','button');
-const snd=()=>{if(i.value.trim()){say(i.value.trim());i.value=''}};s.onclick=snd;i.onkeydown=e=>{if(e.key=='Enter')snd()};bar.append(i,s);const pl=el('play');[['💬 Truth','truth'],['⚡ Dare','dare'],['💞 Together','both']].forEach(([l,k])=>{const b=el('',l,'button');b.onclick=()=>draw(k);pl.append(b)});const cd=el('');cd.id='card';$('main').replaceChildren(top,pl,cd,m,c,bar);tick()}
-function chatMsgs(){const m=$('msgs');if(!m)return;const all=[...st[slot].m.map(x=>({...x,me:1})),...st[other].m].sort((a,b)=>a.t-b.t);
-if(m.dataset.n==all.length)return;m.dataset.n=all.length;
-m.replaceChildren(...all.map(e=>{if(e.card)return el('log','🎲 '+nameOf(e.card.who=='b'?slot:e.card.who)+(e.card.who=='b'?' and '+nameOf(other):'')+': '+e.text);const d=el('m'+(e.me?' me':'')+(emo.test(e.text)?' big':''));d.append(e.text,el('',new Date(e.t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),'time'));return d}));m.scrollTop=1e9}
-$('in').onclick=go;$('p').onkeydown=e=>{if(e.key=='Enter')go()};
+if(v[0]=='q')qUI(a,'ans');else if(v[0]=='g')qUI(g,'gus');
+else if(v[0]=='w')wUI('Waiting for '+(pname||'your match')+' to answer...',b);
+else if(v[0]=='x')wUI('Waiting for '+pname+' to guess...',h);else rUI(A,B,G,H)}
+function prog(n){const p=el('prog'),b=el('');b.style.width=(n/Q.length*100)+'%';p.append(b);return p}
+function tag(q){return el('tag'+(q.s?' s':''),q.s?'🌶️ Spicy':'🎁 Sweet')}
+function qUI(i,type){main.innerHTML='';const q=Q[i];main.append(prog(i));const r=el('row');r.append(tag(q));if(type=='gus')r.append(el('tag g','🎯 Guess round'));main.append(r);
+if(type=='gus')main.append(el('sub','Guess what '+pname+' picked'));
+main.append(el('q',q.t));q.o.forEach(o=>{const b=el('opt',o,'button');b.onclick=()=>post({type:type,from:me,q:i,a:o});main.append(b)})}
+function wUI(msg,c){main.innerHTML='';const m=el('mid');m.append(el('fl','🎄'),el('',msg,'h3'),el('',c+' / '+Q.length));main.append(m)}
+function sc(A,B,G,H,upto){let m=0,t=0;for(let i=0;i<=upto&&i<Q.length;i++){if(G[i]===B[i])m++;if(H[i]===A[i])t++}return [m,t]}
+function rUI(A,B,G,H){main.innerHTML='';const n=Q.length;
+if(ri>=n){const [m,t]=sc(A,B,G,H,n-1);const w=el('mid');const ti=m>t?me+' wins!':t>m?pname+' wins!':"It's a tie!";
+w.append(el('trophy',m==t?'🤝':'🏆'),el('big2',ti),el('score',me+' '+m+'  :  '+t+' '+pname),el('','Points = correct guesses about each other'));main.append(w);
+const c=el('go','Start chatting 💬','button');c.onclick=()=>{revealed=true;sig='';render()};main.append(c);return}
+const q=Q[ri];main.append(prog(ri+1));main.append(tag(q));main.append(el('q',q.t));
+const ok1=G[ri]===B[ri],ok2=H[ri]===A[ri];
+const c1=el('ans me');c1.append(el('','Your guess about '+pname,'small'),el('',G[ri]+(ok1?'  ✅':'  ❌')),el('','They actually picked: '+B[ri],'em'));
+const c2=el('ans');c2.append(el('',pname+"'s guess about you",'small'),el('',H[ri]+(ok2?'  ✅':'  ❌')),el('','You actually picked: '+A[ri],'em'));
+const [m,t]=sc(A,B,G,H,ri);main.append(c1,c2,el('score','Score: '+me+' '+m+'  :  '+t+' '+pname));
+const x=el('go',ri<n-1?'Next →':'See who wins 🏆','button');x.onclick=()=>{ri++;sig='';render()};main.append(x)}
+const emo=/^(\p{Extended_Pictographic}|\s){1,3}$/u;
+function chatUI(){main.innerHTML='';main.append(el('sub','You and '+pname+' 🎄'));const m=el('');m.id='msgs';main.append(m);
+const c=el('chips');['😏','🍑','🍒','❄️','😘','🎄','💋','😈','🎅'].forEach(x=>{const b=el('',x,'button');b.onclick=()=>post({type:'msg',from:me,text:x});c.append(b)});
+const bar=el('bar'),i=el('','','input');i.placeholder='Type a message';const s=el('send','➤','button');
+const snd=()=>{if(i.value.trim()){post({type:'msg',from:me,text:i.value.trim()});i.value=''}};s.onclick=snd;i.onkeydown=e=>{if(e.key=='Enter')snd()};bar.append(i,s);main.append(c,bar)}
+function chatMsgs(){const m=document.getElementById('msgs');if(!m)return;m.innerHTML='';evs.filter(e=>e.type=='msg').forEach(e=>{const d=el('m'+(e.from==me?' me':'')+(emo.test(e.text)?' big':''));d.append(document.createTextNode(e.text));
+const t=el('',new Date(e.t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),'time');d.append(t);m.append(d)});m.scrollTop=1e9}
 </script></body></html>
