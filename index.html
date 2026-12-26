@@ -24,7 +24,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:cal
 .mid{margin:auto;text-align:center;color:#7c8591}.mid .fl{font-size:70px;animation:pl 1.2s infinite}@keyframes pl{50%{transform:scale(1.2)}}
 .ans{padding:14px;border-radius:16px;background:#f6f6f8;margin-bottom:10px}.ans small{display:block;color:#7c8591;font-weight:700;margin-bottom:4px}.ans.me{background:#fff0f5}
 .sub{text-align:center;font-size:13px;color:#7c8591;padding:2px}
-#msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:4px;padding:8px 2px}
+#msgs{min-height:80px;flex:1;overflow:auto;display:flex;flex-direction:column;gap:4px;padding:8px 2px}
 .m{max-width:78%;padding:9px 14px;border-radius:20px;background:#eee;line-height:1.35;align-self:flex-start;word-wrap:break-word;border-bottom-left-radius:5px}
 .m.me{align-self:flex-end;color:#fff;background:linear-gradient(135deg,#fd267a,#ff6036);border-bottom-right-radius:5px;border-bottom-left-radius:20px}
 .m.big{font-size:42px;background:none;padding:0 4px}.m time{display:block;font-size:10px;opacity:.55;margin-top:2px;text-align:right}
@@ -34,6 +34,10 @@ header{display:flex;justify-content:space-between;align-items:center;padding:cal
 .skip{border:0;background:none;color:#9aa1ac;font-size:14px;padding:12px}
 .lnk{border:0;background:none;color:#fd267a;font-weight:700;font-size:13px}
 #wel h1{line-height:1.25}
+.play{display:flex;gap:8px;margin:8px 0}.play button{flex:1;padding:11px 4px;border:0;border-radius:16px;background:#fff0f5;color:#fd267a;font-weight:800;font-size:14px}
+#card{display:none;border-radius:20px;padding:14px 16px;color:#fff;background:linear-gradient(135deg,#7b2ff7,#fd267a);text-align:center}#card small{font-weight:800;opacity:.9}#card div{font-size:17px;font-weight:800;line-height:1.3;margin:6px 0}#card b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.log{align-self:center;text-align:center;font-size:12px;color:#7c8591;padding:4px 10px}
+.hit{text-align:center;font-weight:800;color:#fd267a;margin:4px 0 12px}
 </style></head><body>
 <div id="login"><div class="brand">🔥 ember</div><p>Enter your name and the secret phrase.</p>
 <input id="nm" placeholder="Your name" maxlength="20" autocomplete="off" autocorrect="off">
@@ -96,7 +100,7 @@ const online=()=>Date.now()-ping<13000;
 function presence(){const up=clients.some(c=>c.connected),on=up&&online();$('pres').className=on?'on':'';$('pt').textContent=!up?'Connecting...':on?me+' & '+pname+' online':'Waiting for '+(pname||'your match')}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&key){clients.forEach(c=>{if(!c.connected)c.reconnect()});beat();publish()}});
 function answer(i,a){st[slot].a[i]=a;publish();render()}
-function say(text){st[slot].m.push({id:Date.now()+'-'+Math.random().toString(36).slice(2),t:Date.now(),text});publish();render()}
+function say(text,card){st[slot].m.push({card,id:Date.now()+'-'+Math.random().toString(36).slice(2),t:Date.now(),text});publish();render()}
 function again(){const r=st[slot].r+1;for(const s of ['m','t']){st[s].r=r;st[s].a={}}revealed=false;ri=0;sig='';publish();render()}
 function render(){const mine=st[slot].a,th=st[other].a,mc=Object.keys(mine).length,tc=Object.keys(th).length;
 let v=!ready?'load':mc<Q.length?'q'+mc:tc<Q.length?'w'+tc+pname:!revealed?'r'+ri:'c';
@@ -112,14 +116,32 @@ else q.o.forEach(o=>{const b=el('opt',o,'button');b.onclick=()=>answer(i,o);$('m
 if(q.s){const k=el('skip','Skip this one 🙈','button');k.onclick=()=>answer(i,'Skipped 🙈');$('main').append(k)}}
 function wUI(tc){const m=el('mid');m.append(el('fl','🔥'),el('','You finished. Waiting for '+(pname||'your match')+'...','h3'),el('',tc+' / '+Q.length+' answered'));$('main').replaceChildren(m)}
 function rUI(mine,th){head(ri,ri+1);const a=el('ans me'),b=el('ans');a.append(el('',me+' (you)','small'),el('',mine[ri]));b.append(el('',pname||st[other].n,'small'),el('',th[ri]));
-const n=el('go',ri<Q.length-1?'Next →':'Start chatting 💬','button');n.onclick=()=>{if(ri<Q.length-1)ri++;else revealed=true;sig='';render()};$('main').append(a,b,n)}
+const n=el('go',ri<Q.length-1?'Next →':'Start the game 🎲','button');n.onclick=()=>{if(ri<Q.length-1)ri++;else revealed=true;sig='';render()};const same=i=>!Q[i].text&&mine[i]===th[i]&&!mine[i].startsWith('Skipped'),score=Q.filter((q,i)=>same(i)).length;
+$('main').append(a,b,el('hit',(same(ri)?'💞 You matched. ':'')+(ri==Q.length-1?'Score: '+score+' / '+(Q.length-1):'')),n)}
+/* each entry: [prompt, seconds] */
+const DECK={
+truth:[['What was your first thought about me?',45],['What outfit of mine would you pick for a date?',45],['What is something I do that you find really attractive?',45],['Describe our perfect kiss.',60],['When did you last blush because of me?',45],['What is a little fantasy date you have never told me?',60],['Which do you like more, teasing or being teased? Why?',45],['What song makes you think of me?',45],['What would you do first if I were next to you?',60],['Name three things you like about me.',45]],
+dare:[['Send a sweet voice note on Snapchat, in your softest voice.',60],['Describe the other one using only 3 emojis.',30],['Type your best pickup line.',30],['Give the other one a flirty nickname.',30],['Snap a selfie with your cutest wink.',60],['Write a two-line poem about the other one.',60],['Tell the other one what you would whisper in their ear.',45],['Blow a kiss in a Snap.',45],['Plan your next date in one message.',60],['Compliment the other one without using the word beautiful or handsome.',30]],
+both:[['Both send an emoji for your mood right now. Then guess why.',45],['Both type where you want to be kissed. Send at the same time.',30],['Staring contest on a video call. First to laugh owes a compliment.',60],['Both Snap something that makes you smile.',60],['Count to three and both type one word for each other.',30],['Both name a place for your next date. Flip for the winner.',45],['Both rate tonight out of 10 and say what would make it an 11.',60]]};
+function draw(kind){const all=[...st.m.m,...st.t.m].filter(x=>x.card).sort((a,b)=>a.t-b.t),used=new Set(all.map(x=>x.text));
+let pool=DECK[kind].filter(c=>!used.has(c[0]));if(!pool.length)pool=DECK[kind];const [text,secs]=pool[Math.floor(Math.random()*pool.length)];
+/* turns alternate; the very first one is random */
+const last=all.filter(x=>x.card.who!='b').pop(),who=kind=='both'?'b':last?(last.card.who=='m'?'t':'m'):(Math.random()<.5?'m':'t');
+say(text,{who,kind,secs})}
+const nameOf=s=>s==slot?me:(pname||st[s].n||'your match');
+const whoTurn=w=>w=='b'?'Both of you':w==slot?'Your turn, '+me:nameOf(w)+"'s turn";
+function tick(){const box=$('card');if(!box)return;const c=[...st.m.m,...st.t.m].filter(x=>x.card).sort((a,b)=>a.t-b.t).pop();
+if(!c){box.style.display='none';return}
+if(box.dataset.id!=c.id){box.dataset.id=c.id;box.style.display='block';box.replaceChildren(el('',({truth:'💬 Truth',dare:'⚡ Dare',both:'💞 Together'})[c.card.kind]+' · '+whoTurn(c.card.who),'small'),el('',c.text),el('','','b'))}
+const left=Math.max(0,Math.min(c.card.secs,Math.ceil((c.t+c.card.secs*1000-Date.now())/1000)));box.querySelector('b').textContent=left?'⏱ '+left+'s':'⏰ Time is up'}
+setInterval(tick,500);
 const emo=/^(\p{Extended_Pictographic}|\uFE0F|\s){1,6}$/u;
-function chatUI(){const top=el('sub','You and '+(pname||st[other].n)+' 🔥 '),r=el('lnk','New round','button');r.onclick=again;top.append(r);const m=el('');m.id='msgs';
+function chatUI(){const top=el('sub','You and '+(pname||st[other].n)+' 🔥 '),r=el('lnk','New round','button');r.onclick=again;const h=el('lnk','Our answers','button');h.onclick=()=>{revealed=false;ri=0;sig='';render()};top.append(h,' ',r);const m=el('');m.id='msgs';
 const c=el('chips');['😏','🍑','🍒','🔥','😘','🌙','💋','😈'].forEach(x=>{const b=el('',x,'button');b.onclick=()=>say(x);c.append(b)});
 const bar=el('bar'),i=el('','','input');i.placeholder='Type a message';i.maxLength=500;const s=el('send','➤','button');
-const snd=()=>{if(i.value.trim()){say(i.value.trim());i.value=''}};s.onclick=snd;i.onkeydown=e=>{if(e.key=='Enter')snd()};bar.append(i,s);$('main').replaceChildren(top,m,c,bar)}
+const snd=()=>{if(i.value.trim()){say(i.value.trim());i.value=''}};s.onclick=snd;i.onkeydown=e=>{if(e.key=='Enter')snd()};bar.append(i,s);const pl=el('play');[['💬 Truth','truth'],['⚡ Dare','dare'],['💞 Together','both']].forEach(([l,k])=>{const b=el('',l,'button');b.onclick=()=>draw(k);pl.append(b)});const cd=el('');cd.id='card';$('main').replaceChildren(top,pl,cd,m,c,bar);tick()}
 function chatMsgs(){const m=$('msgs');if(!m)return;const all=[...st[slot].m.map(x=>({...x,me:1})),...st[other].m].sort((a,b)=>a.t-b.t);
 if(m.dataset.n==all.length)return;m.dataset.n=all.length;
-m.replaceChildren(...all.map(e=>{const d=el('m'+(e.me?' me':'')+(emo.test(e.text)?' big':''));d.append(e.text,el('',new Date(e.t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),'time'));return d}));m.scrollTop=1e9}
+m.replaceChildren(...all.map(e=>{if(e.card)return el('log','🎲 '+nameOf(e.card.who=='b'?slot:e.card.who)+(e.card.who=='b'?' and '+nameOf(other):'')+': '+e.text);const d=el('m'+(e.me?' me':'')+(emo.test(e.text)?' big':''));d.append(e.text,el('',new Date(e.t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),'time'));return d}));m.scrollTop=1e9}
 $('in').onclick=go;$('p').onkeydown=e=>{if(e.key=='Enter')go()};
 </script></body></html>
