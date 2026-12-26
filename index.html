@@ -75,8 +75,8 @@ async function go(){const ph=p.value.trim();let n=nm.value.trim();if(!n){alert('
 if(me)return;me=n[0].toUpperCase()+n.slice(1).toLowerCase();
 const km=await crypto.subtle.importKey('raw',enc.encode(ph),'PBKDF2',false,['deriveKey','deriveBits']);
 const P=salt=>({name:'PBKDF2',salt:enc.encode(salt),iterations:150000,hash:'SHA-256'});
-key=await crypto.subtle.deriveKey(P('notes-v6'),km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
-room='n6/'+[...new Uint8Array(await crypto.subtle.deriveBits(P('notes-v6-room'),km,128))].map(x=>x.toString(16).padStart(2,'0')).join('');
+key=await crypto.subtle.deriveKey(P('notes-v7'),km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+room='n7/'+[...new Uint8Array(await crypto.subtle.deriveBits(P('notes-v7-room'),km,128))].map(x=>x.toString(16).padStart(2,'0')).join('');
 wh.textContent='Welcome home, '+me+' \u{1F618}\u{1F525}';wel.style.display='flex';login.style.display='none';app.style.display='flex';
 setTimeout(()=>{wel.style.opacity=0;setTimeout(()=>{wel.style.display='none'},600)},2300);
 connect();setInterval(()=>{if(up){ws.send(new Uint8Array([192,0]));beat();flush()}pres_()},8000);
