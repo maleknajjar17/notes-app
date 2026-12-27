@@ -42,12 +42,12 @@ header{display:flex;justify-content:space-between;align-items:center;padding:cal
 .tcard{margin:12px 0;padding:34px 20px;border-radius:22px;text-align:center;font-size:24px;font-weight:800;color:#fff;background:linear-gradient(160deg,#b3001b,#0f5132)}
 .back{border:0;background:none;color:#b3001b;font-weight:800;margin-bottom:6px;align-self:flex-start;font-size:15px}
 </style></head><body><canvas id="snow"></canvas>
-<div id="login"><div class="brand">🎄 ember 3</div><p>Enter your name and the secret phrase.</p>
+<div id="login"><div class="brand">🎄 ember 2</div><p>Enter your name and the secret phrase.</p>
 <input id="nm" placeholder="Your name" maxlength=20 autocomplete="off">
 <input id="p" type="password" placeholder="Secret phrase" onkeydown="if(event.key=='Enter')go()">
 <button class="lb" onclick="go()">LOG IN</button><p style="font-size:12px;opacity:.8">Both of you use the same phrase 🔒</p></div>
-<div id="wel"><h1 id="wh"></h1><p>Version 3: battle mode, scores and no mercy ⚔️</p></div>
-<div id="app"><div class="lights"></div><header><div id="pres"><i></i><span id="pt">Waiting for your match</span></div><span class="lg">🎄 ember 3</span></header><div id="main"></div></div>
+<div id="wel"><h1 id="wh"></h1><p>Version 2: battle mode, scores and no mercy ⚔️</p></div>
+<div id="app"><div class="lights"></div><header><div id="pres"><i></i><span id="pt">Waiting for your match</span></div><span class="lg">🎄 ember 2</span></header><div id="main"></div></div>
 <script>
 (function(){const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,F=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
 for(let i=0;i<70;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,v:.4+Math.random()*1.2,d:Math.random()*6});
